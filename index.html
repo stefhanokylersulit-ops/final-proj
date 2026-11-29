@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Stefhano Kyler Sulit | Portfolio</title>
-</head>
+
 <style>
         :root {
             --bg-main: #f8fafc;
@@ -232,7 +232,69 @@
                 padding: 22px 18px;
             }
         }
+        .cert-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 18px;
+            text-align: left;
+        }
+
+        .cert-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 14px 18px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: var(--bg-main);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .cert-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .cert-info h3 {
+            margin: 0 0 4px;
+            font-size: 0.98rem;
+            color: var(--text-main);
+        }
+
+        .cert-info span {
+            display: block;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+
+        .cert-btn {
+            flex-shrink: 0;
+            background: rgba(2, 132, 199, 0.1);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+            padding: 7px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .cert-btn:hover {
+            background: var(--accent);
+            color: #ffffff;
+        }
+
+        @media (max-width: 600px) {
+            .cert-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
     </style>
+</head>
 <body>
 
     <header>
@@ -296,7 +358,75 @@
             capturing moments through photography, and riding motorcycles for leisure and adventure.
         </p>
     </section>
+<section id="certificates">
+        <h2>Webinar Certificates</h2>
+        <p>
+            Collaborative Online International Learning (COIL) Programme &bull; Object-Oriented Programming
+            <br>Cavite State University &amp; Universiti Teknologi MARA (Nov 27, 2026)
+        </p>
 
+        <div class="cert-list">
+            <div class="cert-item">
+                <div class="cert-info">
+                    <h3>Topic 1: The DNA of Software: Classes and Objects</h3>
+                    <span>Certificate ID: UWP-2026-PJU8AOHH</span>
+                </div>
+                <a
+                    href="images/certificate-UWP-2026-PJU8AOHH.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cert-btn"
+                >
+                    View Certificate
+                </a>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-info">
+                    <h3>Topic 2: Data Security Starts Here: The Power of Encapsulation</h3>
+                    <span>Certificate ID: UWP-2026-L3ILDN7S</span>
+                </div>
+                <a
+                    href="images/certificate-UWP-2026-L3ILDN7S.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cert-btn"
+                >
+                    View Certificate
+                </a>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-info">
+                    <h3>Topic 3: Code Reuse Made Easy: Exploring Inheritance in OOP</h3>
+                    <span>Certificate ID: UWP-2026-VZI2ADGZ</span>
+                </div>
+                <a
+                    href="images/certificate-UWP-2026-VZI2ADGZ.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cert-btn"
+                >
+                    View Certificate
+                </a>
+            </div>
+
+            <div class="cert-item">
+                <div class="cert-info">
+                    <h3>Topic 4: Write Once, Adapt Everywhere: Understanding Polymorphism</h3>
+                    <span>Certificate ID: UWP-2026-Z2DH6KDT</span>
+                </div>
+                <a
+                    href="images/certificate-UWP-2026-Z2DH6KDT.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cert-btn"
+                >
+                    View Certificate
+                </a>
+            </div>
+        </div>
+    </section>
     <section id="contact">
         <h2>Contact</h2>
         <p>Email: <strong id="emailText">stefhanokyler14@gmail.com</strong></p>
