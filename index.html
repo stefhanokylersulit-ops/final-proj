@@ -350,6 +350,132 @@
             font-size: 0.92rem;
             margin: 0;
         }
+        .gallery-slider {
+            position: relative;
+            margin-top: 18px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--bg-main);
+        }
+
+        .gallery-track {
+            display: flex;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-slide {
+            min-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .gallery-slide img {
+            width: 100%;
+            height: 360px;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+        }
+
+        .gallery-caption {
+            padding: 12px 16px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            background: var(--bg-card);
+            border-top: 1px solid var(--border);
+        }
+
+        .slider-btn {
+            position: absolute;
+            top: 42%;
+            transform: translateY(-50%);
+            background: rgba(15, 23, 42, 0.7);
+            color: #ffffff;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease;
+        }
+
+        .slider-btn:hover {
+            background: var(--accent);
+        }
+
+        .slider-btn.prev {
+            left: 12px;
+        }
+
+        .slider-btn.next {
+            right: 12px;
+        }
+
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 0 4px;
+        }
+
+        .slider-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: none;
+            background: var(--border);
+            cursor: pointer;
+            padding: 0;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .slider-dot.active {
+            background: var(--accent);
+            transform: scale(1.2);
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.9);
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .lightbox.open {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85vh;
+            border-radius: 10px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 26px;
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .gallery-slide img {
+                height: 250px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -529,6 +655,36 @@
             </div>
         </div>
     </section>
+    <section id="gallery">
+        <h2>Photo Gallery</h2>
+        <p>A few snapshots from my rides, photography, and daily life. Click any photo to enlarge.</p>
+
+        <div class="gallery-slider">
+            <div class="gallery-track" id="galleryTrack">
+                <div class="gallery-slide">
+                    <img src="images/gallery1.jpg" alt="Sunset ride view">
+                    <div class="gallery-caption">Evening ride &amp; golden hour views</div>
+                </div>
+                <div class="gallery-slide">
+                    <img src="images/gallery2.jpg" alt="Street photography shot">
+                    <div class="gallery-caption">Weekend street &amp; landscape photography</div>
+                </div>
+                <div class="gallery-slide">
+                    <img src="images/gallery3.jpg" alt="Motorcycle adventure">
+                    <div class="gallery-caption">Leisure ride around Cavite</div>
+                </div>
+            </div>
+
+            <button class="slider-btn prev" id="prevSlide" aria-label="Previous Photo">&#10094;</button>
+            <button class="slider-btn next" id="nextSlide" aria-label="Next Photo">&#10095;</button>
+        </div>
+
+        <div class="slider-dots" id="sliderDots">
+            <button class="slider-dot active" data-index="0" aria-label="Slide 1"></button>
+            <button class="slider-dot" data-index="1" aria-label="Slide 2"></button>
+            <button class="slider-dot" data-index="2" aria-label="Slide 3"></button>
+        </div>
+    </section>
     <section id="contact">
         <h2>Contact</h2>
         <p>Email: <strong id="emailText">stefhanokyler14@gmail.com</strong></p>
@@ -566,6 +722,9 @@
     <footer>
         &copy; 2026 Stefhano Kyler Sulit
     </footer>
-
+<div class="lightbox" id="lightboxModal" role="dialog" aria-modal="true">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close Image">&times;</button>
+        <img id="lightboxImg" src="" alt="Enlarged preview">
+    </div>
 </body>
 </html>
