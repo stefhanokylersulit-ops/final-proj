@@ -293,6 +293,63 @@
                 align-items: flex-start;
             }
         }
+        .game-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        .game-tab {
+            background: var(--bg-main);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .game-tab:hover,
+        .game-tab.active {
+            background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
+        }
+
+        .game-display {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--bg-main);
+            text-align: left;
+        }
+
+        .game-display img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            display: block;
+            cursor: pointer;
+        }
+
+        .game-info {
+            padding: 16px 20px;
+        }
+
+        .game-info h3 {
+            margin: 0 0 6px;
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .game-info p {
+            font-size: 0.92rem;
+            margin: 0;
+        }
     </style>
 </head>
 <body>
@@ -424,6 +481,51 @@
                 >
                     View Certificate
                 </a>
+            </div>
+        </div>
+    </section>
+    <section id="gaming">
+        <h2>Gaming Showcase</h2>
+        <p>Click a game below to switch my favorite mobile titles and playstyle.</p>
+
+        <div class="game-tabs">
+            <button
+                class="game-tab active"
+                data-title="Mobile Legends: Bang Bang"
+                data-desc="Fast-paced 5v5 MOBA action—focused on map awareness, team rotations, and clutch late-game teamfights."
+                data-img="images/ml.jpg"
+            >
+                Mobile Legends
+            </button>
+            <button
+                class="game-tab"
+                data-title="Call of Duty: Mobile"
+                data-desc="High-intensity multiplayer and Battle Royale matches with custom gunsmith loadouts and sharp reflexes."
+                data-img="images/codm.jpg"
+            >
+                COD Mobile
+            </button>
+            <button
+                class="game-tab"
+                data-title="PUBG Mobile"
+                data-desc="Tactical survival, smart zone positioning, and coordinated squad play until the final circle."
+                data-img="images/pubg.jpg"
+            >
+                PUBG Mobile
+            </button>
+        </div>
+
+        <div class="game-display">
+            <img
+                id="gameImage"
+                src="images/ml.jpg"
+                alt="Mobile Legends: Bang Bang gameplay"
+            >
+            <div class="game-info">
+                <h3 id="gameTitle">Mobile Legends: Bang Bang</h3>
+                <p id="gameDesc">
+                    Fast-paced 5v5 MOBA action—focused on map awareness, team rotations, and clutch late-game teamfights.
+                </p>
             </div>
         </div>
     </section>
