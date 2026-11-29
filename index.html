@@ -350,92 +350,84 @@
             font-size: 0.92rem;
             margin: 0;
         }
-        .gallery-slider {
+        .gallery-wrapper {
             position: relative;
-            margin-top: 18px;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            overflow: hidden;
-            background: var(--bg-main);
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
         }
 
         .gallery-track {
             display: flex;
-            transition: transform 0.4s ease;
+            gap: 14px;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding-bottom: 10px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent) var(--border);
         }
 
-        .gallery-slide {
-            min-width: 100%;
-            box-sizing: border-box;
+        .gallery-track::-webkit-scrollbar {
+            height: 7px;
         }
 
-        .gallery-slide img {
-            width: 100%;
-            height: 360px;
+        .gallery-track::-webkit-scrollbar-track {
+            background: var(--border);
+            border-radius: 10px;
+        }
+
+        .gallery-track::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 10px;
+        }
+
+        .gallery-track img {
+            flex: 0 0 calc(38% - 10px);
+            min-width: 210px;
+            height: 290px;
             object-fit: cover;
-            display: block;
+            border-radius: 12px;
             cursor: pointer;
+            transition: transform 0.25s ease;
         }
 
-        .gallery-caption {
-            padding: 12px 16px;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            background: var(--bg-card);
-            border-top: 1px solid var(--border);
+        .gallery-track img:hover {
+            transform: scale(1.02);
         }
 
         .slider-btn {
             position: absolute;
-            top: 42%;
+            top: 48%;
             transform: translateY(-50%);
-            background: rgba(15, 23, 42, 0.7);
-            color: #ffffff;
-            border: none;
-            width: 38px;
-            height: 38px;
+            z-index: 10;
+            background: var(--bg-card);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            width: 36px;
+            height: 36px;
             border-radius: 50%;
-            font-size: 1.1rem;
+            font-size: 1rem;
+            font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: background 0.2s ease;
+            transition: all 0.2s ease;
         }
 
         .slider-btn:hover {
             background: var(--accent);
+            color: #ffffff;
+            border-color: var(--accent);
         }
 
         .slider-btn.prev {
-            left: 12px;
+            left: -12px;
         }
 
         .slider-btn.next {
-            right: 12px;
-        }
-
-        .slider-dots {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            padding: 12px 0 4px;
-        }
-
-        .slider-dot {
-            width: 10px;
-            height: 10px;
-            border-radius: 50%;
-            border: none;
-            background: var(--border);
-            cursor: pointer;
-            padding: 0;
-            transition: background 0.2s ease, transform 0.2s ease;
-        }
-
-        .slider-dot.active {
-            background: var(--accent);
-            transform: scale(1.2);
+            right: -12px;
         }
 
         .lightbox {
@@ -472,9 +464,19 @@
         }
 
         @media (max-width: 600px) {
-            .gallery-slide img {
-                height: 250px;
-            }
+           .gallery-track img {
+            flex: 0 0 calc(38% - 10px);
+            min-width: 210px;
+            height: 290px;
+            object-fit: cover;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.25s ease;
+        }
+
+        .gallery-track img:hover {
+            transform: scale(1.02);
+        }
         }
     </style>
 </head>
@@ -618,7 +620,7 @@
             <button
                 class="game-tab active"
                 data-title="Mobile Legends: Bang Bang"
-                data-desc="Fast-paced 5v5 MOBA action—focused on map awareness, team rotations, and clutch late-game teamfights."
+                data-desc="Fast-paced 5v5 MOBA action—focused on map awareness, team rotations, and clutch late-game teamfights. Guinevere main here."
                 data-img="images/ml.jpg"
             >
                 Mobile Legends
@@ -626,7 +628,7 @@
             <button
                 class="game-tab"
                 data-title="Call of Duty: Mobile"
-                data-desc="High-intensity multiplayer and Battle Royale matches with custom gunsmith loadouts and sharp reflexes."
+                data-desc="High-intensity multiplayer and Battle Royale matches with custom gunsmith loadouts and sharp reflexes. Also A BR main"
                 data-img="images/codm.jpg"
             >
                 COD Mobile
@@ -656,33 +658,25 @@
         </div>
     </section>
     <section id="gallery">
-        <h2>Photo Gallery</h2>
-        <p>A few snapshots from my rides, photography, and daily life. Click any photo to enlarge.</p>
+        <h2>Gallery</h2>
+        <p>Here are some photos of my motorcycle and the places I've visited. Click on any photo to view it.</p>
 
-        <div class="gallery-slider">
-            <div class="gallery-track" id="galleryTrack">
-                <div class="gallery-slide">
-                    <img src="images/gallery1.jpg" alt="Sunset ride view">
-                    <div class="gallery-caption">Evening ride &amp; golden hour views</div>
-                </div>
-                <div class="gallery-slide">
-                    <img src="images/gallery2.jpg" alt="Street photography shot">
-                    <div class="gallery-caption">Weekend street &amp; landscape photography</div>
-                </div>
-                <div class="gallery-slide">
-                    <img src="images/gallery3.jpg" alt="Motorcycle adventure">
-                    <div class="gallery-caption">Leisure ride around Cavite</div>
-                </div>
+        <div class="gallery-wrapper">
+            <button class="slider-btn prev" id="prevSlide" aria-label="Scroll Left">&#10094;</button>
+
+           <div class="gallery-track" id="galleryTrack">
+                <img src="images/1.jpg" alt="Motorcycle group photo">
+                <img src="images/2.jpg" alt="Red motorcycle by the lake">
+                <img src="images/3.jpg" alt="White motorcycle parked">
+                <img src="images/4.jpg" alt="White scooter side view">
+                <img src="images/5.jpg" alt="Night scooter lineup">
+                <img src="images/6.jpg" alt="Parked motorcycles">
+                <img src="images/7.jpg" alt="Night ride group at gas station">
+                <img src="images/8.jpg" alt="Red scooter at night">
+                <img src="images/9.jpg" alt="White scooter portrait">
             </div>
 
-            <button class="slider-btn prev" id="prevSlide" aria-label="Previous Photo">&#10094;</button>
-            <button class="slider-btn next" id="nextSlide" aria-label="Next Photo">&#10095;</button>
-        </div>
-
-        <div class="slider-dots" id="sliderDots">
-            <button class="slider-dot active" data-index="0" aria-label="Slide 1"></button>
-            <button class="slider-dot" data-index="1" aria-label="Slide 2"></button>
-            <button class="slider-dot" data-index="2" aria-label="Slide 3"></button>
+            <button class="slider-btn next" id="nextSlide" aria-label="Scroll Right">&#10095;</button>
         </div>
     </section>
     <section id="contact">
@@ -777,6 +771,81 @@
                     link.classList.add('active');
                 }
             });
+        });
+        // 4. Scroll Reveal Animation for Cards
+        const revealObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            },
+            { threshold: 0.1 }
+        );
+
+        sections.forEach((section) => revealObserver.observe(section));
+
+        // 5. Gaming Showcase Interactive Tabs
+        const gameTabs = document.querySelectorAll('.game-tab');
+        const gameImage = document.getElementById('gameImage');
+        const gameTitle = document.getElementById('gameTitle');
+        const gameDesc = document.getElementById('gameDesc');
+
+        gameTabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                gameTabs.forEach((t) => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                gameImage.src = tab.dataset.img;
+                gameImage.alt = `${tab.dataset.title} gameplay`;
+                gameTitle.textContent = tab.dataset.title;
+                gameDesc.textContent = tab.dataset.desc;
+            });
+        });
+
+        // 6. Horizontal Carousel Photo Gallery
+        const galleryTrack = document.getElementById('galleryTrack');
+        const prevSlideBtn = document.getElementById('prevSlide');
+        const nextSlideBtn = document.getElementById('nextSlide');
+
+        prevSlideBtn.addEventListener('click', () => {
+            galleryTrack.scrollBy({ left: -260, behavior: 'smooth' });
+        });
+
+        nextSlideBtn.addEventListener('click', () => {
+            galleryTrack.scrollBy({ left: 260, behavior: 'smooth' });
+        });
+
+        // 7. Lightbox Image Preview Modal
+        const lightboxModal = document.getElementById('lightboxModal');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const clickableImages = document.querySelectorAll('.profile-pic, #gameImage, .gallery-track img');
+        
+        clickableImages.forEach((img) => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightboxImg.alt = img.alt;
+                lightboxModal.classList.add('open');
+            });
+        });
+
+        function closeLightbox() {
+            lightboxModal.classList.remove('open');
+        }
+
+        lightboxClose.addEventListener('click', closeLightbox);
+        lightboxModal.addEventListener('click', (e) => {
+            if (e.target === lightboxModal) {
+                closeLightbox();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightboxModal.classList.contains('open')) {
+                closeLightbox();
+            }
         });
     </script>
 
